@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Gichu ❤️</title>
+
+  <!-- IMPORTANT for mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a1a, #3b0a45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      color: #fff;
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 90%;
+      box-shadow: 0 0 30px rgba(255, 0, 120, 0.4);
+    }
+
+    h1 {
+      color: #ff5fa2;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin: 12px;
+      padding: 14px 32px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #ff5fa2;
+      color: white;
+    }
+
+    .no {
+      background: #444;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .poem {
+      font-style: italic;
+      color: #ffd6e8;
+      margin-top: 20px;
+    }
+
+    .try-again {
+      margin-top: 12px;
+      color: #ffb6d9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="questionBox">
+    <h1>Hey Gichu ❤️</h1>
+    <p id="question">Do you believe some people are meant to find each other?</p>
+    <button id="qYes">Yes</button>
+    <button class="no" id="qNo">No</button>
+  </div>
+
+  <div class="card hidden" id="poemBox">
+    <h1>For You, Gichu 💖</h1>
+
+    <div class="poem">
+      <p>
+        You were born a day after Valentine’s Day,<br>
+        Does that mean you’re less romantic in some way?<br>
+        No—it means love learned a truer art,<br>
+        One that lives quietly, steady at the heart.
+      </p>
+      <p>
+        When the honeymoon phase begins to fade,<br>
+        You’re the kind of love that chooses to stay.
+      </p>
+    </div>
+
+    <p><strong>Will you be my Valentine? (Part 1) ❤️</strong></p>
+
+    <button id="finalYes">Yes</button>
+    <button class="no" id="finalNo">No</button>
+
+    <div id="tryAgain" class="try-again hidden">
+      Try again… some questions deserve a softer answer 💕
+    </div>
+  </div>
+
+  <script>
+    let step = 0;
+    const questions = [
+      "Do you believe some people are meant to find each other?",
+      "Do you think love grows stronger with time?",
+      "Would you like to read something written just for you?"
+    ];
+
+    function bind(el, fn) {
+      el.addEventListener("click", fn);
+      el.addEventListener("touchstart", fn);
+    }
+
+    bind(document.getElementById("qYes"), () => {
+      step++;
+      if (step < questions.length) {
+        document.getElementById("question").innerText = questions[step];
+      } else {
+        questionBox.classList.add("hidden");
+        poemBox.classList.remove("hidden");
+      }
+    });
+
+    bind(document.getElementById("qNo"), () => {
+      alert("Think again… some answers are written in the heart 💕");
+    });
+
+    bind(document.getElementById("finalYes"), () => {
+      alert("More love coming soon 💕");
+    });
+
+    bind(document.getElementById("finalNo"), () => {
+      document.getElementById("tryAgain").classList.remove("hidden");
+    });
+  </script>
+
+</body>
+</html>
